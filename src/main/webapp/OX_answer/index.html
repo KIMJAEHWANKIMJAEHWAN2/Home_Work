@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
+
+  <!-- splide -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link rel="stylesheet" href="carousel.css">
+  
+  <!-- daisy -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.10.1/dist/full.min.css" rel="stylesheet" type="text/css" />
+  <script defer src="https://cdn.tailwindcss.com"></script>
+
+  <!-- main -->
+  <script defer src="main.js"></script>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- map -->
+  <script type="text/javascript"
+    src="//dapi.kakao.com/v2/maps/sdk.js?appkey=8ac7e2077f27a4c6f9b51ee256d5dd18&libraries=services"></script>
+  <link rel="stylesheet" href="kakao-map.css" />
+
+  <!-- audio -->
+  <script defer src="../Audio/rigth-top-audio.js"></script>
+  <link rel="stylesheet" href="../Audio/right-top-audio.css" />
+  
+</head>
+<body>
+  <div class="bg-video">
+    <video class="bg-video__content" autoplay muted loop>
+      <source src="../image/pixel-snow-art.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div id="wrap">
+    <section class="header">
+      <h1 class="title"></h1>
+    </section>
+
+    <!-- slide -->
+    <div class="slide-intro">
+      <div id="image-carousel" class="splide" aria-label="Beautiful Images">
+        <div class="splide__arrows">
+          <button class="splide__arrow splide__arrow--prev">
+            <img style='width: 40px; height: 40px;' src="../image/ox_answer/leftBtnPressed.png" alt="">
+          </button>
+          <button class="splide__arrow splide__arrow--next">
+            <img style='width: 40px; height: 40px;' src="../image/ox_answer/rightBtnPressed.png" alt="">
+          </button>
+        </div>
+        <div class="splide__track">
+          <ul class="splide__list"></ul>
+        </div>
+      </div>
+    </div>
+
+  <!-- 점수창 모달 -->
+  <div id="myModal" class="why_modal">
+    <div class="why_modal-content">
+      <div class="why_modal_top">
+        <div class="why_modal_title">SCORE</div>
+      </div>
+      <div class="why_modal_bottom">
+        <div class="modal_bottom_img_area">
+          <img id="modal_charactor" class="charactor" src="" alt="" />
+        </div>
+        <div class="modal_bottom_text"></div>
+      </div>
+    </div>
+  </div>
+
+    <!-- 뒤로가기 -->
+    <img class="back_pointer" src="../image/ox_quiz/pointer.png" alt="" onclick="goHome()" />
+
+    <!-- 눈 -->
+    <div id="snow" data-count="200"></div>
+  </body>
+
+</html>

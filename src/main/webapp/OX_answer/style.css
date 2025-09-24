@@ -1,0 +1,266 @@
+@font-face {
+  font-family: 'PIXEL';
+  src: url('../font/NeoDunggeunmoPro-Regular.ttf') format('truetype');
+}
+
+/* colors */
+.bg-blue {
+  background: #1d4fd870;
+}
+
+.bg-red {
+  background: #ff000070;
+}
+
+.bg-green {
+  background: #3af39c70;
+}
+
+.font-red {
+  color: red;
+}
+.font-blue {
+  color: blue;
+}
+
+body {
+  height: 100dvh;
+  overflow: hidden;
+  user-select: none;
+  margin: 0px;
+}
+
+/* body */
+.bg-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  z-index: -1;
+  opacity: 0.68;
+}
+
+.bg-video__content {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+#wrap {
+  width: 100%;
+  text-align: center;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 98%;
+  font-family: 'PIXEL';
+  overflow: hidden;
+}
+
+.flip {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+}
+
+.card {
+  width: 100%;
+  height: 120%;
+
+  margin-bottom: -8%;
+}
+.card-side > figure {
+  width: 40%;
+  max-width: 40%;
+  border: 3px solid black;
+  margin: 3%;
+}
+.card-side.card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.flip > div {
+  backface-visibility: hidden;
+}
+
+.flip .back {
+  transform: rotateX(180deg);
+}
+.flip.flipped {
+  transform: rotateX(180deg);
+}
+.card_box.front {
+  position: absolute;
+}
+.card_box.back {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.splide__slide {
+  width: 100%;
+  filter: blur(3px);
+  -webkit-filter: blur(3px);
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.splide__slide.is-active {
+  width: 100%;
+  filter: blur(0);
+  -webkit-filter: blur(0);
+}
+
+.glide__arrow {
+  border: none;
+}
+
+/* back-pointer */
+.back_pointer {
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  width: 80px;
+  height: 80px;
+  transition: all 300ms ease-in;
+}
+
+.back_pointer:hover {
+  transform: scale(1.1);
+  cursor: pointer;
+  animation: backPointerAnimation 0.8s infinite;
+}
+
+@keyframes backPointerAnimation {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-10px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* MODAL */
+
+.why_modal {
+  display: none;
+  font-family: 'PIXEL';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  overflow: auto;
+}
+
+.why_modal-content {
+  background-color: #fefefe;
+  /* padding: 20px; */
+  border: 0;
+  width: 40%;
+  height: 40%;
+  box-shadow: 0px 5px black, 0px -5px black, 5px 0px black, -5px 0px black, 0px 10px #00000038, 5px 5px #00000038, -5px 5px #00000038, inset 0px 5px #ffffff36;
+  position: relative;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: baseline;
+}
+
+.why_modal_top {
+  background-color: #1d4ed8;
+  padding: 4px 12px;
+  box-shadow: 0px 5px black, 0px -5px black, 5px 0px black, -5px 0px black, 0px 10px #00000038, 5px 5px #00000038, -5px 5px #00000038, inset 0px 5px #ffffff36;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.why_modal_bottom {
+  font-size: x-large;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  margin-top: 5%;
+  margin-left: 5%;
+}
+
+.modal_bottom_text {
+  text-align: center;
+  margin-bottom: 2%;
+  width: 70%;
+}
+
+.why_modal_title {
+  padding: 6px 12px;
+  font-size: x-large;
+  letter-spacing: 5px;
+  color: #ffffff;
+}
+
+/* 모달 닫기 버튼 스타일 */
+.why_close {
+  color: #aaa;
+  position: absolute;
+  top: 4px;
+  right: 10px;
+  font-size: 40px;
+  font-weight: bold;
+}
+
+.why_close:hover,
+.why_close:focus {
+  color: #ff0000;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.modal_bottom_img_area {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  margin-bottom: 2%;
+  width: 30%;
+}
+
+/* header */
+
+.header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 0.3;
+  width: 80%;
+}
+
+.title {
+  width: 65%;
+  padding: 15px;
+  color: #fff;
+  margin-bottom: 30px;
+  margin-top: 10px;
+  letter-spacing: 3px;
+
+  background: #2e2e2e;
+  box-shadow: 0px 5px black, 0px -5px black, 5px 0px black, -5px 0px black, 0px 10px #00000038, 5px 5px #00000038, -5px 5px #00000038, inset 0px 5px #ffffff1f,
+    inset 0px -5px #00000030;
+
+  font-size: xx-large;
+}
